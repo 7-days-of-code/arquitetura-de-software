@@ -1,20 +1,20 @@
 # 7 Days of Code: Arquitetura de Software 🧭
 
-## 🧭 Dia 03: Nasce o domínio
+## 🧭 Dia 04: Invertendo as setas
 
 ### 🚀 O desafio
 
-Dar ao código o vocabulário da cantina, com as regras morando junto dos dados que elas governam.
+Fazer o domínio parar de depender de detalhe de infraestrutura — e passar a ditar o contrato.
 
 ### 🛠️ O que foi feito
 
-- `Item` é um `record` — valor puro, que sabe o próprio valor e a própria categoria.
-- `Pedido` é uma classe com regra: sabe calcular o próprio total e **recusa nascer sem item**.
-- O `Program` passou a montar entidades a partir do CSV, em vez de carregar `string[]` solto.
+- Nasceu `IRepositorioDePedidos`, **declarada dentro de `Dominio/`**. Esse detalhe é o que inverte a seta: se a interface morasse junto do adaptador, a dependência continuaria apontando para fora.
+- `ServicoDeComandas` recebe a porta pelo construtor, em vez de criar o leitor de CSV lá dentro.
+- O `Program` virou montagem e apresentação — é o único lugar que conhece todo mundo.
 
 ### 💡 O achado do dia
 
-O `Pedido` guarda a própria cópia da lista de itens. Sem isso, quem passou a lista continuaria podendo alterá-la por fora depois — e o total mudaria sozinho. Tem teste para esse caso, porque é o tipo de coisa que ninguém lembra até doer.
+O campo estático `x2` sumiu sozinho. Ele existia para contar itens entre iterações do laço; com `ResumoDoDia` calculando a partir dos pedidos, não há mais estado para guardar — e some junto o problema do Dia 1, de rodar duas vezes dar números diferentes. Reestruturar bem costuma fazer isso: o defeito deixa de ter onde morar.
 
 ```bash
 cd Cantina.Tests && dotnet test
