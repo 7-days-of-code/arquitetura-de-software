@@ -1,20 +1,20 @@
 # 7 Days of Code: Arquitetura de Software 🧭
 
-## 🧭 Dia 04: Invertendo as setas
+## 🧭 Dia 05: Troque a gaveta
 
 ### 🚀 O desafio
 
-Fazer o domínio parar de depender de detalhe de infraestrutura — e passar a ditar o contrato.
+Escrever os adaptadores e provar que dá para trocar o armazenamento sem tocar no domínio.
 
 ### 🛠️ O que foi feito
 
-- Nasceu `IRepositorioDePedidos`, **declarada dentro de `Dominio/`**. Esse detalhe é o que inverte a seta: se a interface morasse junto do adaptador, a dependência continuaria apontando para fora.
-- `ServicoDeComandas` recebe a porta pelo construtor, em vez de criar o leitor de CSV lá dentro.
-- O `Program` virou montagem e apresentação — é o único lugar que conhece todo mundo.
+- O código de CSV saiu do `Program` e virou `Infra/RepositorioDePedidosCsv`.
+- Nasceu o `RepositorioDePedidosEmMemoria`, cumprindo o mesmo contrato com uma `List`.
+- Um **teste de contrato** roda a mesma bateria contra os dois adaptadores — e nenhuma linha do domínio precisou mudar.
 
 ### 💡 O achado do dia
 
-O campo estático `x2` sumiu sozinho. Ele existia para contar itens entre iterações do laço; com `ResumoDoDia` calculando a partir dos pedidos, não há mais estado para guardar — e some junto o problema do Dia 1, de rodar duas vezes dar números diferentes. Reestruturar bem costuma fazer isso: o defeito deixa de ter onde morar.
+A conversão de tipo é função do adaptador, não do domínio. No arquivo tudo é texto; é na fronteira que `"18,50"` vira `decimal` e `"2026-03-02"` vira `DateOnly`. Se um `string` desses vazasse para dentro, o domínio passaria a saber que existe CSV — e o teste de contrato acusaria, porque o adaptador em memória não entrega texto.
 
 ```bash
 cd Cantina.Tests && dotnet test
