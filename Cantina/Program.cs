@@ -48,11 +48,11 @@ public class Program
             return;
         }
 
-        foreach (var pedido in resumo.Pedidos) ImprimirComanda(pedido);
+        foreach (var comanda in resumo.Comandas) ImprimirComanda(comanda);
         ImprimirResumo(resumo);
     }
 
-    private static void ImprimirComanda(Pedido pedido)
+    private static void ImprimirComanda(Comanda pedido)
     {
         Console.WriteLine("Pedido #" + pedido.Id + "  -  " + pedido.Cliente + "  -  " + pedido.Data.ToString("yyyy-MM-dd"));
         Console.WriteLine("-------------------------------------");
@@ -64,6 +64,7 @@ public class Program
         }
 
         if (pedido.EhComboCompleto) Console.WriteLine("  >> COMBO COMPLETO! desconto de 10%");
+        if (pedido.TemCupomDeFidelidade) Console.WriteLine("  >> CUPOM DE FIDELIDADE! desconto de 5%");
 
         Console.WriteLine("-------------------------------------");
         Console.WriteLine("  Subtotal: " + Dinheiro(pedido.Subtotal));
@@ -79,6 +80,7 @@ public class Program
         Console.WriteLine("=====================================");
         Console.WriteLine("  Pedidos processados: " + resumo.QuantidadeDePedidos);
         Console.WriteLine("  Itens vendidos:      " + resumo.ItensVendidos);
+        Console.WriteLine("  Cupons concedidos:   " + resumo.CuponsConcedidos);
         Console.WriteLine("  Descontos dados:     " + Dinheiro(resumo.DescontosConcedidos));
         Console.WriteLine("  Faturamento:         " + Dinheiro(resumo.Faturamento));
         Console.WriteLine();

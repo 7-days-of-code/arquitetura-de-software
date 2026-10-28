@@ -56,4 +56,36 @@ Quanto tempo levei para responder *"onde eu mexo para mudar o preço do combo?"*
 - **Dia 1:** 4 minutos — achei `DESC` na linha 166 rápido, mas levei o resto do
   tempo para ter certeza de que `DESCONTO_COMBO`, logo abaixo, não era usado
   em nenhum caminho vivo.
-- **Dia 6:** (preencher ao chegar lá)
+- **Dia 6:** 10 segundos — `Calculos.Desconto`. O nome do arquivo responde a
+  pergunta, o teste ao lado diz qual é o percentual hoje, e não existe segunda
+  cópia da regra para conferir.
+
+E a pergunta que o Dia 1 nem conseguia fazer — *"onde eu mexo para criar um
+desconto novo?"* — tem resposta de arquivo novo: `Dominio/Fidelidade.cs`. No
+Dia 1 ela significaria escolher entre mexer no laço que imprime ou terminar o
+trabalho que o Rogerio deixou pela metade.
+
+## O que foi apagado pelo caminho
+
+As 152 linhas da região `LEGADO ANTIGO` não foram "limpas" por capricho. Elas
+saíram porque o trabalho que o Rogerio tentou fazer em 2022 — separar as contas
+em métodos — é exatamente o que o Dia 2 fez, agora com teste. Quando
+`Calculos.Subtotal` passou a existir e a ser exercitado, `CalcSub` e `CalcSub2`
+deixaram de ser "meio caminho andado" e passaram a ser duas cópias erradas.
+
+O mesmo vale para `TemCombo`, `Moeda`, `Pad`, `ImprimeRodape` e a ordenação na
+mão. Código morto só é inofensivo enquanto ninguém acredita nele.
+
+## O que sobrou de dívida
+
+Nem tudo foi pago, e vale anotar o que ficou:
+
+- A descoberta do tipo do item ainda é por `Contains` no nome (item 2 acima).
+  As três cópias viraram uma, em `Item.Categoria`, e agora tem teste — mas a
+  regra continua frágil. Produto novo ainda entra errado em silêncio, só que
+  agora dá para escrever o teste que prova isso.
+- O `ResumoDoDia` recalcula tudo a cada acesso de propriedade. Com sete
+  pedidos não custa nada. É um dos itens do "o que quebra com 10x".
+- O relatório por categoria e a exportação para TXT foram apagados junto com
+  o resto. Se o Zé voltar a pedir, agora são features novas sobre um domínio
+  que já sabe a categoria de cada item — não código a ser descongelado.

@@ -13,6 +13,14 @@ namespace Cantina.Tests;
  * A saída esperada em saida-esperada.txt foi gerada rodando o programa e
  * guardando o que apareceu no terminal. É assim mesmo que se começa quando
  * o código não tem teste nenhum.
+ *
+ * ATENÇÃO ao histórico deste arquivo: ele atravessou os Dias 2, 3, 4 e 5
+ * sem que uma vírgula da saída esperada mudasse — é essa a prova de que
+ * aquilo tudo foi refatoração. No Dia 6 ele quebrou, e quebrou certo: o
+ * cupom de fidelidade é comportamento NOVO, pedido pelo Zé. Atualizar a
+ * linha de base aqui só é legítimo porque existe uma mudança de regra
+ * documentada para apontar. Atualizar porque "o teste estava chato" é
+ * outra coisa, e é como se perde a rede de segurança.
  */
 public class CaracterizacaoTests
 {
@@ -54,19 +62,23 @@ public class CaracterizacaoTests
     [Fact]
     public void O_combo_completo_rende_dez_por_cento_de_desconto()
     {
-        // Pedido 1: sanduíche + suco + brownie = 35,00 com 3,50 de desconto.
-        // É a regra que mais vai doer se a refatoração quebrar.
+        // Pedido 4, da Carla: sanduíche + água + pudim = 55,00 com 5,50 de
+        // desconto. A Carla pediu uma vez só, então aqui o combo aparece
+        // sozinho — é a regra que mais vai doer se a refatoração quebrar.
         Assert.Contains("COMBO COMPLETO", SaidaDoFluxo.Value);
-        Assert.Contains("Subtotal: 35,00", SaidaDoFluxo.Value);
-        Assert.Contains("Desconto: 3,50", SaidaDoFluxo.Value);
-        Assert.Contains("TOTAL:    31,50", SaidaDoFluxo.Value);
+        Assert.Contains("Subtotal: 55,00", SaidaDoFluxo.Value);
+        Assert.Contains("Desconto: 5,50", SaidaDoFluxo.Value);
+        Assert.Contains("TOTAL:    49,50", SaidaDoFluxo.Value);
     }
 
     [Fact]
-    public void O_faturamento_do_dia_continua_o_mesmo()
+    public void O_faturamento_do_dia_fecha_com_os_cupons()
     {
-        Assert.Contains("Faturamento:         265,67", SaidaDoFluxo.Value);
-        Assert.Contains("Descontos dados:     20,03", SaidaDoFluxo.Value);
+        // Antes do Dia 6: 265,67 de faturamento e 20,03 de desconto.
+        // Os 5,71 de diferença são os quatro cupons da Ana Clara.
+        Assert.Contains("Cupons concedidos:   4", SaidaDoFluxo.Value);
+        Assert.Contains("Faturamento:         259,96", SaidaDoFluxo.Value);
+        Assert.Contains("Descontos dados:     25,74", SaidaDoFluxo.Value);
     }
 
     [Fact]
@@ -78,6 +90,7 @@ public class CaracterizacaoTests
 
         Assert.Equal("id;cliente;data;subtotal;desconto;total", comandas[0]);
         Assert.Equal(8, comandas.Length); // cabeçalho + 7 pedidos
-        Assert.Equal("1;Ana Clara;2026-03-02;35,00;3,50;31,50", comandas[1]);
+        Assert.Equal("1;Ana Clara;2026-03-02;35,00;5,25;29,75", comandas[1]);  // combo + cupom
+        Assert.Equal("2;Bruno Dias;2026-03-02;38,00;0,00;38,00", comandas[2]);  // intocado
     }
 }

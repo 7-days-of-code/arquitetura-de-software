@@ -8,10 +8,11 @@ Pedido #1  -  Ana Clara  -  2026-03-02
   Suco de Laranja         1 x 9,00   = 9,00
   Brownie                 1 x 7,50   = 7,50
   >> COMBO COMPLETO! desconto de 10%
+  >> CUPOM DE FIDELIDADE! desconto de 5%
 -------------------------------------
   Subtotal: 35,00
-  Desconto: 3,50
-  TOTAL:    31,50
+  Desconto: 5,25
+  TOTAL:    29,75
 
 Pedido #2  -  Bruno Dias  -  2026-03-02
 -------------------------------------
@@ -25,9 +26,11 @@ Pedido #3  -  Ana Clara  -  2026-03-03
 -------------------------------------
   Prato Feito             1 x 24,90   = 24,90
   Suco de Laranja         1 x 9,00   = 9,00
+  >> CUPOM DE FIDELIDADE! desconto de 5%
 -------------------------------------
   Subtotal: 33,90
-  TOTAL:    33,90
+  Desconto: 1,70
+  TOTAL:    32,20
 
 Pedido #4  -  Carla Mendes  -  2026-03-03
 -------------------------------------
@@ -44,9 +47,11 @@ Pedido #5  -  Ana Clara  -  2026-03-04
 -------------------------------------
   Coxinha                 1 x 8,00   = 8,00
   Cafe                    1 x 5,50   = 5,50
+  >> CUPOM DE FIDELIDADE! desconto de 5%
 -------------------------------------
   Subtotal: 13,50
-  TOTAL:    13,50
+  Desconto: 0,68
+  TOTAL:    12,82
 
 Pedido #6  -  Diego Souza  -  2026-03-04
 -------------------------------------
@@ -65,18 +70,20 @@ Pedido #7  -  Ana Clara  -  2026-03-05
   Agua                    1 x 5,00   = 5,00
   Pudim                   1 x 8,00   = 8,00
   >> COMBO COMPLETO! desconto de 10%
+  >> CUPOM DE FIDELIDADE! desconto de 5%
 -------------------------------------
   Subtotal: 31,50
-  Desconto: 3,15
-  TOTAL:    28,35
+  Desconto: 4,73
+  TOTAL:    26,77
 
 =====================================
   RESUMO DO DIA
 =====================================
   Pedidos processados: 7
   Itens vendidos:      18
-  Descontos dados:     20,03
-  Faturamento:         265,67
+  Cupons concedidos:   4
+  Descontos dados:     25,74
+  Faturamento:         259,96
 
   Clientes mais frequentes:
     Ana Clara: 4 pedidos

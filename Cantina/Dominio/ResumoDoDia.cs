@@ -10,22 +10,24 @@ namespace Cantina.Dominio;
  */
 public class ResumoDoDia
 {
-    public IReadOnlyList<Pedido> Pedidos { get; }
+    public IReadOnlyList<Comanda> Comandas { get; }
 
-    public ResumoDoDia(IReadOnlyList<Pedido> pedidos) => Pedidos = pedidos;
+    public ResumoDoDia(IReadOnlyList<Comanda> comandas) => Comandas = comandas;
 
-    public int QuantidadeDePedidos => Pedidos.Count;
+    public int QuantidadeDePedidos => Comandas.Count;
 
-    public int ItensVendidos => Pedidos.Sum(p => p.QuantidadeDeItens);
+    public int CuponsConcedidos => Comandas.Count(c => c.TemCupomDeFidelidade);
 
-    public decimal DescontosConcedidos => Pedidos.Sum(p => p.Desconto);
+    public int ItensVendidos => Comandas.Sum(c => c.Itens.Count);
 
-    public decimal Faturamento => Pedidos.Sum(p => p.Total);
+    public decimal DescontosConcedidos => Comandas.Sum(c => c.Desconto);
+
+    public decimal Faturamento => Comandas.Sum(c => c.Total);
 
     // Quem pediu mais de uma vez, do mais frequente para o menos.
     public IReadOnlyList<(string Cliente, int Pedidos)> ClientesFrequentes =>
-        Pedidos
-            .GroupBy(p => p.Cliente)
+        Comandas
+            .GroupBy(c => c.Cliente)
             .Select(g => (Cliente: g.Key, Pedidos: g.Count()))
             .Where(c => c.Pedidos > 1)
             .OrderByDescending(c => c.Pedidos)

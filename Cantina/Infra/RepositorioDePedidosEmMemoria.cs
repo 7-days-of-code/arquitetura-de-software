@@ -15,9 +15,9 @@ public class RepositorioDePedidosEmMemoria : IRepositorioDePedidos
 
     public RepositorioDePedidosEmMemoria(params Pedido[] pedidos) => _pedidos = pedidos.ToList();
 
-    public IReadOnlyList<Pedido>? ComandasSalvas { get; private set; }
+    public IReadOnlyList<Comanda>? ComandasSalvas { get; private set; }
 
     public IReadOnlyList<Pedido> BuscarTodos() => _pedidos;
 
-    public void SalvarComandas(IReadOnlyList<Pedido> pedidos) => ComandasSalvas = pedidos;
+    public void SalvarComandas(IReadOnlyList<Comanda> comandas) => ComandasSalvas = comandas;
 }

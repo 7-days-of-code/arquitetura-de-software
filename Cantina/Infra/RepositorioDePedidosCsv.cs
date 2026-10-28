@@ -51,16 +51,21 @@ public class RepositorioDePedidosCsv : IRepositorioDePedidos
         return pedidos;
     }
 
-    public void SalvarComandas(IReadOnlyList<Pedido> pedidos)
+    public void SalvarComandas(IReadOnlyList<Comanda> comandas)
     {
+        // O cupom do Dia 6 NÃO virou coluna nova aqui, e isso foi escolha.
+        // Este arquivo é contrato com quem está do lado de fora: a planilha
+        // que a contabilidade do Zé abre todo mês. Mudar o cabeçalho quebra
+        // quem lê, e o cupom já está dentro do desconto. Regra nova por si
+        // só não justifica mexer no formato que outra pessoa consome.
         var linhas = new List<string> { "id;cliente;data;subtotal;desconto;total" };
-        foreach (var p in pedidos)
+        foreach (var c in comandas)
         {
             linhas.Add(string.Join(";",
-                p.Id, p.Cliente, p.Data.ToString("yyyy-MM-dd"),
-                p.Subtotal.ToString("N2", PtBr),
-                p.Desconto.ToString("N2", PtBr),
-                p.Total.ToString("N2", PtBr)));
+                c.Id, c.Cliente, c.Data.ToString("yyyy-MM-dd"),
+                c.Subtotal.ToString("N2", PtBr),
+                c.Desconto.ToString("N2", PtBr),
+                c.Total.ToString("N2", PtBr)));
         }
         File.WriteAllLines(_saida, linhas, Encoding.UTF8);
     }

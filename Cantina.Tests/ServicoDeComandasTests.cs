@@ -14,13 +14,13 @@ public class ServicoDeComandasTests
     private sealed class RepositorioFalso : IRepositorioDePedidos
     {
         private readonly List<Pedido> _pedidos;
-        public IReadOnlyList<Pedido>? ComandasSalvas { get; private set; }
+        public IReadOnlyList<Comanda>? ComandasSalvas { get; private set; }
 
         public RepositorioFalso(params Pedido[] pedidos) => _pedidos = pedidos.ToList();
 
         public IReadOnlyList<Pedido> BuscarTodos() => _pedidos;
 
-        public void SalvarComandas(IReadOnlyList<Pedido> pedidos) => ComandasSalvas = pedidos;
+        public void SalvarComandas(IReadOnlyList<Comanda> comandas) => ComandasSalvas = comandas;
     }
 
     private static readonly DateOnly Dia = new(2026, 3, 2);

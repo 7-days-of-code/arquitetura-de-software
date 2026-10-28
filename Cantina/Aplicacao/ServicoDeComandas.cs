@@ -17,7 +17,14 @@ public class ServicoDeComandas
     public ResumoDoDia ProcessarODia()
     {
         var pedidos = _repositorio.BuscarTodos();
-        _repositorio.SalvarComandas(pedidos);
-        return new ResumoDoDia(pedidos);
+
+        // Quem ganhou cupom depende do dia inteiro, não de um pedido só.
+        var comCupom = Fidelidade.ClientesComCupom(pedidos);
+        var comandas = pedidos
+            .Select(p => new Comanda(p, comCupom.Contains(p.Cliente)))
+            .ToList();
+
+        _repositorio.SalvarComandas(comandas);
+        return new ResumoDoDia(comandas);
     }
 }

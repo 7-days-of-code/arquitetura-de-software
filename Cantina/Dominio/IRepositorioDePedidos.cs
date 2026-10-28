@@ -15,5 +15,5 @@ public interface IRepositorioDePedidos
 {
     IReadOnlyList<Pedido> BuscarTodos();
 
-    void SalvarComandas(IReadOnlyList<Pedido> pedidos);
+    void SalvarComandas(IReadOnlyList<Comanda> comandas);
 }

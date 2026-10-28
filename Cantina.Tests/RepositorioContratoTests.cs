@@ -64,7 +64,9 @@ public abstract class RepositorioContratoTests : IDisposable
     {
         var repositorio = Criar(Combo());
 
-        repositorio.SalvarComandas(repositorio.BuscarTodos()); // não pode explodir
+        var comandas = repositorio.BuscarTodos().Select(p => new Comanda(p, false)).ToList();
+
+        repositorio.SalvarComandas(comandas); // não pode explodir
     }
 }
 
