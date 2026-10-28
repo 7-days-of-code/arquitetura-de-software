@@ -1,4 +1,4 @@
-namespace Cantina;
+namespace Cantina.Dominio;
 
 /*
  * As contas da cantina, separadas de tudo o que conversa com o mundo.

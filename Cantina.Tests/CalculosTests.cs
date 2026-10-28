@@ -1,4 +1,4 @@
-using Cantina;
+using Cantina.Dominio;
 
 namespace Cantina.Tests;
 
