@@ -1,39 +1,26 @@
 # 7 Days of Code: Arquitetura de Software 🧭
 
-**Cantina do Zé** — o sistema de pedidos que você vai herdar e transformar em 7 dias.
+## 🧭 Dia 01: O arquivo que ninguém abre
 
-## 📜 O que é isto
+### 🚀 O desafio
 
-Esta trilha é diferente das outras: você **não começa de uma folha em branco**. No Dia 1 você recebe um projeto C# que funciona, atende a cantina todo dia, e tem um `Program.cs` de quase 400 linhas que ninguém quer abrir.
+Conhecer o legado e construir a rede de segurança **antes** de mexer em qualquer linha.
 
-Em 7 dias ele vira um projeto com domínio isolado, dependências invertidas, armazenamento trocável e testes que protegem a estrutura — e no sexto dia você mede quanto ficou mais barato mudar.
+### 🛠️ O que foi feito
 
-## 🚀 Como começar
+- Rodamos a Cantina e guardamos a saída exata do terminal em `Cantina.Tests/saida-esperada.txt`.
+- Mapeamos as responsabilidades do `Program.cs` em [`MAPA.md`](MAPA.md): são sete, todas no mesmo método.
+- Escrevemos o **teste de caracterização**, que grava o comportamento atual — inclusive o que está esquisito.
 
-A branch `solucao-dia-0` tem o código de partida. É dela que você sai:
+### 💡 O achado do dia
+
+Escrever o teste já revelou um cheiro: o `Program` guarda o contador de itens num **campo estático**, então rodar o fluxo duas vezes no mesmo processo dá números diferentes. O teste contorna isso rodando uma vez só, e deixa o problema anotado — refatorar é mudar estrutura sem mudar comportamento, então consertar isso é tarefa de outro dia.
 
 ```bash
-git clone https://github.com/7-days-of-code/arquitetura-de-software.git
-cd arquitetura-de-software
-git checkout solucao-dia-0
-cd Cantina
-dotnet run
+cd Cantina.Tests && dotnet test
 ```
 
-Precisa só do [.NET SDK](https://dotnet.microsoft.com/download) (8 ou mais novo). Nada pago, nada na nuvem.
-
-## 📆 As branches
-
-| Branch | Dia | O que acontece |
-|---|---|---|
-| `solucao-dia-0` | — | **O ponto de partida.** O legado como você o recebe |
-| `solucao-dia-1` | 1 | Teste de caracterização: a rede de segurança antes de mexer |
-| `solucao-dia-2` | 2 | O cálculo sai do caos e vira método puro |
-| `solucao-dia-3` | 3 | Nasce o domínio: Item, Pedido, Combo |
-| `solucao-dia-4` | 4 | As setas invertem: aparece a interface do repositório |
-| `solucao-dia-5` | 5 | Adaptadores: CSV e memória, trocáveis |
-| `solucao-dia-6` | 6 | O cupom entra em minutos + teste de arquitetura |
-| `solucao-dia-7` | 7 | ADRs, o antes e o depois |
+---
 
 ## ⚠️ Não existe gabarito
 

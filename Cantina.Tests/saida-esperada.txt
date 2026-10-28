@@ -1,0 +1,85 @@
+=====================================
+     CANTINA DO ZE - COMANDAS
+=====================================
+
+Pedido #1  -  Ana Clara  -  2026-03-02
+-------------------------------------
+  Sanduiche Natural       1 x 18,50   = 18,50
+  Suco de Laranja         1 x 9,00   = 9,00
+  Brownie                 1 x 7,50   = 7,50
+  >> COMBO COMPLETO! desconto de 10%
+-------------------------------------
+  Subtotal: 35,00
+  Desconto: 3,50
+  TOTAL:    31,50
+
+Pedido #2  -  Bruno Dias  -  2026-03-02
+-------------------------------------
+  Coxinha                 3 x 8,00   = 24,00
+  Refrigerante            2 x 7,00   = 14,00
+-------------------------------------
+  Subtotal: 38,00
+  TOTAL:    38,00
+
+Pedido #3  -  Ana Clara  -  2026-03-03
+-------------------------------------
+  Prato Feito             1 x 24,90   = 24,90
+  Suco de Laranja         1 x 9,00   = 9,00
+-------------------------------------
+  Subtotal: 33,90
+  TOTAL:    33,90
+
+Pedido #4  -  Carla Mendes  -  2026-03-03
+-------------------------------------
+  Sanduiche Natural       2 x 18,50   = 37,00
+  Agua                    2 x 5,00   = 10,00
+  Pudim                   1 x 8,00   = 8,00
+  >> COMBO COMPLETO! desconto de 10%
+-------------------------------------
+  Subtotal: 55,00
+  Desconto: 5,50
+  TOTAL:    49,50
+
+Pedido #5  -  Ana Clara  -  2026-03-04
+-------------------------------------
+  Coxinha                 1 x 8,00   = 8,00
+  Cafe                    1 x 5,50   = 5,50
+-------------------------------------
+  Subtotal: 13,50
+  TOTAL:    13,50
+
+Pedido #6  -  Diego Souza  -  2026-03-04
+-------------------------------------
+  Prato Feito             2 x 24,90   = 49,80
+  Refrigerante            2 x 7,00   = 14,00
+  Brownie                 2 x 7,50   = 15,00
+  >> COMBO COMPLETO! desconto de 10%
+-------------------------------------
+  Subtotal: 78,80
+  Desconto: 7,88
+  TOTAL:    70,92
+
+Pedido #7  -  Ana Clara  -  2026-03-05
+-------------------------------------
+  Sanduiche Natural       1 x 18,50   = 18,50
+  Agua                    1 x 5,00   = 5,00
+  Pudim                   1 x 8,00   = 8,00
+  >> COMBO COMPLETO! desconto de 10%
+-------------------------------------
+  Subtotal: 31,50
+  Desconto: 3,15
+  TOTAL:    28,35
+
+=====================================
+  RESUMO DO DIA
+=====================================
+  Pedidos processados: 7
+  Itens vendidos:      18
+  Descontos dados:     20,03
+  Faturamento:         265,67
+
+  Clientes mais frequentes:
+    Ana Clara: 4 pedidos
+
+  Arquivo comandas.csv gravado.
+=====================================
