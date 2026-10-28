@@ -1,20 +1,20 @@
 # 7 Days of Code: Arquitetura de Software 🧭
 
-## 🧭 Dia 02: O cálculo sai do caos
+## 🧭 Dia 03: Nasce o domínio
 
 ### 🚀 O desafio
 
-Separar o que calcula do que imprime e grava, sem mudar o comportamento.
+Dar ao código o vocabulário da cantina, com as regras morando junto dos dados que elas governam.
 
 ### 🛠️ O que foi feito
 
-- Nasceu `Calculos`, com **métodos puros**: nenhum deles lê arquivo, imprime ou olha o relógio.
-- O `Program` passou a chamá-los em vez de calcular na mão, e o teste de caracterização continuou verde — prova de que a estrutura mudou e o comportamento não.
-- Vinte testes novos para as regras, rodando sem CSV e sem capturar terminal.
+- `Item` é um `record` — valor puro, que sabe o próprio valor e a própria categoria.
+- `Pedido` é uma classe com regra: sabe calcular o próprio total e **recusa nascer sem item**.
+- O `Program` passou a montar entidades a partir do CSV, em vez de carregar `string[]` solto.
 
 ### 💡 O achado do dia
 
-A suíte inteira caiu de ~700 ms para menos de 100 ms. Não é vaidade: é a diferença entre rodar os testes o tempo todo e rodar só quando dá. A `Categoria` continua adivinhando pelo nome do produto — é frágil, está coberto por teste, e vira decisão registrada no Dia 7.
+O `Pedido` guarda a própria cópia da lista de itens. Sem isso, quem passou a lista continuaria podendo alterá-la por fora depois — e o total mudaria sozinho. Tem teste para esse caso, porque é o tipo de coisa que ninguém lembra até doer.
 
 ```bash
 cd Cantina.Tests && dotnet test

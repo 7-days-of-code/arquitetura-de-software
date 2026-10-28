@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using Cantina.Dominio;
 
 namespace Cantina;
 
@@ -63,33 +64,33 @@ public class Program
             Console.WriteLine("Pedido #" + id + "  -  " + cliente + "  -  " + data);
             Console.WriteLine("-------------------------------------");
 
-            decimal sub = 0;
-            var nomesDosItens = new List<string>();
-
+            var itensDoPedido = new List<Item>();
             foreach (var it in itens)
             {
                 var c = it.Split(':');
                 if (c.Length < 3) continue;
 
-                var nome = c[0];
-                decimal preco = decimal.Parse(c[1], new CultureInfo("pt-BR"));
-                int qtd = int.Parse(c[2]);
+                itensDoPedido.Add(new Item(
+                    c[0],
+                    decimal.Parse(c[1], new CultureInfo("pt-BR")),
+                    int.Parse(c[2])));
+            }
 
-                decimal v = Calculos.ValorDoItem(preco, qtd);
-                sub = sub + v;
-                nomesDosItens.Add(nome);
+            var pedido = new Pedido(id, cliente, DateOnly.Parse(data), itensDoPedido);
 
-                var nomeFmt = nome;
+            foreach (var item in pedido.Itens)
+            {
+                var nomeFmt = item.Nome;
                 while (nomeFmt.Length < 24) nomeFmt = nomeFmt + " ";
-                Console.WriteLine("  " + nomeFmt + qtd + " x " + preco.ToString("N2", new CultureInfo("pt-BR")) + "   = " + v.ToString("N2", new CultureInfo("pt-BR")));
+                Console.WriteLine("  " + nomeFmt + item.Quantidade + " x " + item.Preco.ToString("N2", new CultureInfo("pt-BR")) + "   = " + item.Valor.ToString("N2", new CultureInfo("pt-BR")));
                 x2++;
             }
 
-            bool comboCompleto = Calculos.EhComboCompleto(nomesDosItens);
-            decimal desc = Calculos.Desconto(sub, comboCompleto);
-            if (comboCompleto) Console.WriteLine("  >> COMBO COMPLETO! desconto de 10%");
+            if (pedido.EhComboCompleto) Console.WriteLine("  >> COMBO COMPLETO! desconto de 10%");
 
-            decimal tot = Calculos.Total(sub, desc);
+            decimal sub = pedido.Subtotal;
+            decimal desc = pedido.Desconto;
+            decimal tot = pedido.Total;
 
             Console.WriteLine("-------------------------------------");
             Console.WriteLine("  Subtotal: " + sub.ToString("N2", new CultureInfo("pt-BR")));
